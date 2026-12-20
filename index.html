@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8f6" />
+    <link rel="icon" href="data:," />
+    <title>安心药房 · 处方服务</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="安心药房首页">
+          <span class="brand-mark">＋</span>
+          <span><strong>安心药房</strong><small>处方服务平台</small></span>
+        </a>
+
+        <div class="role-card">
+          <span class="role-icon" id="roleIcon">✳</span>
+          <div><small>当前工作台</small><strong id="roleLabel">药房工作台</strong></div>
+          <button class="switch-role" id="roleSwitch" type="button" aria-label="切换工作台">⇄</button>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <span class="nav-caption">工作空间</span>
+          <button class="nav-item active" data-view="overview" type="button"><span>▦</span>工作概览</button>
+          <button class="nav-item" data-view="prescriptions" type="button"><span>▤</span><span id="prescriptionNavLabel">处方管理</span><span class="nav-count" id="navCount">3</span></button>
+          <button class="nav-item" data-view="patients" type="button"><span>♡</span><span id="patientNavLabel">患者取药</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon">?</span><div><strong>需要帮助？</strong><small>查看使用指南</small></div><span class="arrow">↗</span></div>
+          <div class="user-card"><div class="avatar" id="sideUserAvatar">林</div><div><strong id="userName">林药师</strong><small id="userMeta">市一医院 · 门诊药房</small></div><span class="online-dot"></span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">安心药房 <span>/</span> <strong id="breadcrumbCurrent">工作概览</strong></div>
+          <div class="topbar-actions"><span class="today" id="todayLabel"></span><button class="icon-button" type="button" aria-label="通知">♧<i></i></button><div class="avatar small-avatar">林</div></div>
+        </header>
+
+        <section class="view active" id="overviewView">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="deskEyebrow">TUESDAY · PHARMACY DESK</p><h1 id="greeting">早上好，林药师 <span>☀</span></h1><p class="subheading">每一份处方，都值得认真核对。</p></div>
+            <button class="primary-button" id="newPrescriptionButton" type="button"><span>＋</span> 登记处方</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span id="pendingLabel">待核对处方</span><span class="stat-symbol peach">▤</span></div><strong id="pendingStat">03</strong><small><span class="trend" id="pendingHint">今日新增 2 份</span></small></article>
+            <article class="stat-card"><div class="stat-top"><span id="pickupLabel">待取药</span><span class="stat-symbol lavender">⌂</span></div><strong id="pickupStat">02</strong><small id="pickupHint">请留意患者到店情况</small></article>
+            <article class="stat-card"><div class="stat-top"><span id="completedLabel">今日已完成</span><span class="stat-symbol mint">✓</span></div><strong id="completedStat">08</strong><small><span class="trend" id="completedHint">服务有序进行中</span></small></article>
+            <article class="stat-card stock-card"><div class="stat-top"><span>药品库存提醒</span><span class="stat-symbol yellow">⌁</span></div><strong>01</strong><small><span class="warning-dot"></span> 1 项药品库存偏低</small></article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel queue-panel">
+              <div class="panel-heading"><div><h2 id="queueHeading">处方处理队列</h2><p id="queueDescription">按接收时间排序，及时完成处方核对</p></div><button class="text-button" id="viewAllButton" type="button">查看全部 <span>→</span></button></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>处方 / 患者</th><th>处方信息</th><th>接收时间</th><th>状态</th><th></th></tr></thead>
+                  <tbody id="prescriptionRows"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="emptyQueue">目前没有待处理处方，辛苦了！</div>
+            </section>
+
+            <aside class="panel side-panel">
+              <div class="panel-heading"><div><h2>服务小贴士</h2><p>让每一步都清晰安心</p></div><span class="sparkle">✳</span></div>
+              <div class="tip-illustration"><div class="tip-circle"><span>Rx</span></div><div class="tip-pill pill-one"></div><div class="tip-pill pill-two"></div><div class="tip-leaf">✦</div></div>
+              <div class="tip-copy"><strong>核对处方信息</strong><p>请依据有效的医师处方核对患者、药品、用法用量及数量；信息不清晰时请先联系开方医师确认。</p></div>
+              <div class="tip-footer"><span>仅用于处方流转管理</span><span>✦</span></div>
+            </aside>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel activity-panel"><div class="panel-heading"><div><h2>最近动态</h2><p>处方流转记录</p></div><button class="dots-button" type="button" aria-label="更多">···</button></div><div class="activity-list" id="activityList"></div></section>
+            <section class="panel reminder-panel"><div class="reminder-icon">⌁</div><div><span class="eyebrow">温馨提醒</span><h2>药品交付前，请再次核对</h2><p>确认处方、患者身份与药品信息一致，并按院内流程完成交付记录。</p></div><span class="reminder-decoration">✳</span></section>
+          </div>
+        </section>
+
+        <section class="view" id="prescriptionsView">
+          <div class="page-heading"><div><p class="eyebrow">PRESCRIPTION DESK</p><h1 id="listTitle">处方管理</h1><p class="subheading" id="listSubtitle">管理来自医师的处方与药房处理进度。</p></div><button class="primary-button" id="listNewButton" type="button"><span>＋</span> 登记处方</button></div>
+          <section class="panel list-panel">
+            <div class="list-toolbar"><div class="filter-tabs" id="filterTabs"><button class="filter-tab active" data-filter="all" type="button">全部 <span id="allCount">0</span></button><button class="filter-tab" data-filter="待核对" type="button">待核对 <span id="reviewCount">0</span></button><button class="filter-tab" data-filter="配药中" type="button">配药中 <span id="preparingCount">0</span></button><button class="filter-tab" data-filter="待取药" type="button">待取药 <span id="readyCount">0</span></button><button class="filter-tab" data-filter="已完成" type="button">已完成 <span id="doneCount">0</span></button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索处方号或患者姓名" /></label></div>
+            <div class="table-wrap"><table class="wide-table"><thead><tr><th>处方 / 患者</th><th>药品名称</th><th>开方医师</th><th>处方来源</th><th>接收时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="allPrescriptionRows"></tbody></table></div>
+            <div class="empty-state hidden" id="emptyList">没有符合条件的处方记录。</div>
+          </section>
+        </section>
+
+        <section class="view" id="patientsView">
+          <div class="page-heading"><div><p class="eyebrow">PATIENT SERVICE</p><h1 id="patientPageTitle">患者取药</h1><p class="subheading" id="patientPageSubtitle">核对取药凭证与处方信息，完成药品交付。</p></div></div>
+          <section class="panel patient-panel"><div class="patient-panel-heading"><div class="patient-icon">♡</div><div><h2 id="patientPanelTitle">待取药患者</h2><p id="patientPanelDescription">请核对患者提供的取药码与身份信息后再办理交付。</p></div></div><div id="patientCards" class="patient-cards"></div><div class="empty-state hidden" id="emptyPatients">当前没有待取药记录。</div></section>
+          <div class="patient-note" id="patientNote"><span>i</span><p><strong>演示账号：赵女士。</strong>仅展示此演示患者的处方。正式使用须接入身份认证与权限控制；请勿在原型中录入真实患者信息。</p></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="prescriptionDialog">
+      <form method="dialog" id="prescriptionForm" class="dialog-form">
+        <button class="dialog-close" value="cancel" aria-label="关闭" type="submit">×</button>
+        <p class="eyebrow">NEW PRESCRIPTION</p><h2>登记处方</h2><p class="dialog-intro">仅登记医师已开具的有效处方信息，不提供诊断或用药建议。</p>
+        <label>处方编号 <input name="id" required placeholder="例如 RX-2026-001" /></label>
+        <label>患者姓名 <input name="patient" required placeholder="患者姓名" /></label>
+        <div class="form-row"><label>药品名称 <input name="medicine" required placeholder="按处方填写" /></label><label>数量 <input name="quantity" required placeholder="按处方填写" /></label></div>
+        <label>开方医师 <input name="doctor" required placeholder="医师姓名" /></label>
+        <label>处方备注（选填） <input name="note" placeholder="不填写用法用量建议" /></label>
+        <div class="dialog-warning">确认处方来源有效，并按院内流程审核后再配药。</div>
+        <div class="dialog-actions"><button class="secondary-button" value="cancel" type="submit">取消</button><button class="primary-button" id="savePrescriptionButton" value="default" type="submit">登记处方</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
